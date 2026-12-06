@@ -8,6 +8,7 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.JacksonJsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
+import java.util.List;
 
 @Configuration
 public class RedisConfig {
@@ -39,4 +40,28 @@ public class RedisConfig {
 
         return template;
     }
+    
+    @Bean
+    public RedisTemplate<String, com.learning.redispractical.entity.Employee>
+            employeeEntityRedisTemplate(
+                    RedisConnectionFactory connectionFactory) {
+
+        RedisTemplate<String, com.learning.redispractical.entity.Employee> template =
+                new RedisTemplate<>();
+
+        template.setConnectionFactory(connectionFactory);
+
+        // Store Redis keys as readable strings.
+        template.setKeySerializer(new StringRedisSerializer());
+
+        // Store Employee objects as JSON.
+        template.setValueSerializer(
+                new JacksonJsonRedisSerializer<>(
+                        com.learning.redispractical.entity.Employee.class));
+
+        template.afterPropertiesSet();
+
+        return template;
+    }
+    
 }

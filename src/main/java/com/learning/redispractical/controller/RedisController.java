@@ -39,4 +39,11 @@ public class RedisController {
                 ? "Key deleted"
                 : "Key not found";
     }
+    
+    @GetMapping("/health")
+    public String health() {
+        return redisTemplate.getConnectionFactory()
+                .getConnection()
+                .ping();
+    }
 }

@@ -7,6 +7,7 @@ import com.learning.redispractical.service.EmployeeService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -54,4 +55,26 @@ public class EmployeeController {
     public void deleteEmployee(@PathVariable Long id) {
         employeeService.deleteEmployee(id);
     }
+    
+    @GetMapping("/cache/{id}")
+    public Employee getEmployeeWithCache(@PathVariable Long id) {
+        return employeeService.getEmployeeWithCache(id);
+    }
+    
+    @PutMapping("/cache/{id}")
+    public Employee updateEmployeeWithCache(
+            @PathVariable Long id,
+            @RequestBody Employee employee) {
+
+        return employeeService.updateEmployeeWithCache(id, employee);
+    }
+    
+    @DeleteMapping("/cache/{id}")
+    public ResponseEntity<Void> deleteEmployeeWithCache(@PathVariable Long id) {
+
+        employeeService.deleteEmployeeWithCache(id);
+
+        return ResponseEntity.noContent().build();
+    }
+    
 }
